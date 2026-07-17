@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library — MongoDB Final Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="logo">📚 Library</a>
+    <nav>
+      <a href="#/">Catalog</a>
+      <a href="#/stats">Stats</a>
+      <a href="#/my" data-auth>My books</a>
+      <a href="#/admin" data-admin hidden>Admin</a>
+    </nav>
+    <div class="userbox">
+      <span id="user-name"></span>
+      <button id="btn-login" class="btn">Sign in</button>
+      <button id="btn-logout" class="btn ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Auth modal -->
+  <dialog id="auth-modal">
+    <form id="auth-form" method="dialog" class="card">
+      <h2 id="auth-title">Sign in</h2>
+      <div id="auth-name-row" hidden>
+        <label>Name <input name="name" type="text" /></label>
+      </div>
+      <label>Email <input name="email" type="email" required /></label>
+      <label>Password <input name="password" type="password" required minlength="6" /></label>
+      <p class="error" id="auth-error"></p>
+      <div class="row">
+        <button type="submit" class="btn primary" id="auth-submit">Sign in</button>
+        <button type="button" class="btn ghost" id="auth-close">Cancel</button>
+      </div>
+      <p class="hint">
+        <a href="#" id="auth-toggle">No account? Register</a>
+      </p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
